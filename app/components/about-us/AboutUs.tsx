@@ -129,17 +129,17 @@ export default function AboutUs() {
         },
     ];
 
-    const digitalMarketingTeam: WealthManagementTeam[] = [
+    // const digitalMarketingTeam: WealthManagementTeam[] = [
 
-        {
-            name: "Kashifa Idreesi",
-            role: "Digital Marketing Executive",
-            image: "/AboutUs/DigitalMarketing/Kashifa.jpeg",
-            bio: "Kashifa Idreesi is a Digital Marketing Executive specializing in SEO, social media growth, and performance marketing. With 2+ years of experience, she helps brands grow through data-driven strategies, organic traffic growth, search optimisation, and scalable campaigns. Her expertise includes keyword research, content optimisation, social media management, and performance tracking to drive consistent digital success."
-        },
+    //     {
+    //         name: "Kashifa Idreesi",
+    //         role: "Digital Marketing Executive",
+    //         image: "/AboutUs/DigitalMarketing/Kashifa.jpeg",
+    //         bio: "Kashifa Idreesi is a Digital Marketing Executive specializing in SEO, social media growth, and performance marketing. With 2+ years of experience, she helps brands grow through data-driven strategies, organic traffic growth, search optimisation, and scalable campaigns. Her expertise includes keyword research, content optimisation, social media management, and performance tracking to drive consistent digital success."
+    //     },
 
 
-    ];
+    // ];
 
     const technicalSupportTeam: WealthManagementTeam[] = [
         {
