@@ -1,4 +1,7 @@
-import React from 'react';
+"use client";
+
+import React, { useState, useEffect } from 'react';
+import { ExternalLink, X } from 'lucide-react';
 
 const ClientLevelSegregation = () => {
     const now = new Date();
@@ -16,6 +19,28 @@ const ClientLevelSegregation = () => {
             monthStr: `${monthNames[d.getMonth()]}, ${d.getFullYear()}`,
         });
     }
+
+    const [activeCertificate, setActiveCertificate] = useState<{
+        title: string;
+        pdfUrl: string;
+    } | null>(null);
+
+    useEffect(() => {
+        if (activeCertificate) {
+            document.body.style.overflow = "hidden";
+            const handleKeyDown = (e: KeyboardEvent) => {
+                if (e.key === "Escape") setActiveCertificate(null);
+            };
+            window.addEventListener("keydown", handleKeyDown);
+            return () => {
+                document.body.style.overflow = "unset";
+                window.removeEventListener("keydown", handleKeyDown);
+            };
+        } else {
+            document.body.style.overflow = "unset";
+        }
+    }, [activeCertificate]);
+
     return (
         <div className="container mx-auto px-4 py-8 md:py-12 md:px-15 lg:px-20">
 
@@ -24,38 +49,113 @@ const ClientLevelSegregation = () => {
                     Client Level Segregation Report
                 </h2>
                 <p className='mb-4 text-[#44475B] font-semibold'>“Disclosure with respect to client level segregation requirement under Regulation 22 of <span aria-label="Sebi">SEBI</span> (Investment Advisers) Regulations.</p>
-                <div 
+                <div
                     className="overflow-x-auto rounded-lg bg-[#FFFFFF] shadow-sm border border-gray-100 rounded-[16px]"
                     tabIndex={0}
                     role="region"
                     aria-label="Client level segregation report table container"
                 >
-                    <table className="w-full text-sm text-left text-[#212121]">
+                    <table className="w-full min-w-[600px] text-center border-collapse table-fixed" aria-label="Client Level Segregation Report details by Financial Year">
                         <thead>
                             <tr
-                                className="text-[#334155] border-b border-gray-100"
-                                style={{ background: 'linear-gradient(270deg, #CFE4F3 0%, #FAFAFA 63.46%)' }}
+                                className="text-[#4D4D4D] border-b border-gray-100 bg-[#E6F0FA]"
+                                style={{
+                                    background:
+                                        "linear-gradient(270deg, #CFE4F3 0%, #FAFAFA 63.46%)",
+                                }}
                             >
-                                <th className="px-6 py-4 text-[#4D4D4D] font-bold text-left" aria-label="Serial Number">Sr.No.</th>
-                                <th className="px-6 py-4 text-[#4D4D4D] font-bold text-left">Financial Year</th>
-                                <th className="px-6 py-4 text-[#4D4D4D] font-bold text-left">Client Level Segregation Report</th>
-                                <th className="px-6 py-4 text-[#4D4D4D] font-bold text-left">Remarks, If any</th>
-
+                                <th className="w-[12%] py-[10px] px-4 text-[13px] font-extrabold tracking-tight text-left" aria-label="Serial Number">
+                                    Sr.No.
+                                </th>
+                                <th className="w-[26%] py-[10px] px-4 text-[13px] font-extrabold tracking-tight text-left">
+                                    Financial Year
+                                </th>
+                                <th className="w-[38%] py-[10px] px-4 text-[13px] font-extrabold tracking-tight text-left">
+                                    Report Status
+                                </th>
+                                <th className="w-[24%] py-[10px] px-4 text-[13px] font-extrabold tracking-tight text-left">
+                                    Remarks, If any
+                                </th>
                             </tr>
                         </thead>
-
-                        <tbody>
-                            <tr>
-                                <td className="px-6 py-4 font-bold text-left">1</td>
-                                <td className="px-6 py-4 text-[#212121] font-semibold text-left">1</td>
-                                <td className="px-6 py-4 font-semibold text-left">FY 2025-26</td>
-                                <td className="px-6 py-4 font-semibold text-left">N/A</td>
+                        <tbody className="text-[#212121] bg-[#FFFFFF]">
+                            <tr className="">
+                                <td className="py-[12px] px-4 text-sm font-bold text-left">1</td>
+                                <td className="py-[12px] px-4 text-sm font-bold text-left">FY 2025-26</td>
+                                <td className="py-[12px] px-4 text-sm font-bold text-left">
+                                    <button
+                                        type="button"
+                                        onClick={() =>
+                                            setActiveCertificate({
+                                                title: "Client Level Segregation Certificate (FY 2025-26)",
+                                                pdfUrl: "/certificates/SEGREGATION CERTIFICATE.pdf",
+                                            })
+                                        }
+                                        className="inline-flex items-center gap-1.5 text-[#0056B3] hover:text-[#024B39] underline underline-offset-4 decoration-[#0056B3]/70 hover:decoration-[#024B39] cursor-pointer font-bold text-left transition-colors group"
+                                        aria-label="Open FY 2025-26 Segregation Certificate in popup"
+                                    >
+                                        <span>Completed</span>
+                                        <ExternalLink size={14} className="shrink-0 transition-transform group-hover:scale-110" />
+                                    </button>
+                                </td>
+                                <td className="py-[12px] px-4 text-sm font-bold text-left">N/A</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
 
+            {/* Certificate Modal Popup */}
+            {activeCertificate && (
+                <div
+                    className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-4 md:p-6"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={activeCertificate.title}
+                    onClick={() => setActiveCertificate(null)}
+                >
+                    <div
+                        className="relative w-full max-w-5xl h-[88vh] bg-white rounded-2xl md:rounded-[24px] shadow-2xl flex flex-col overflow-hidden border border-gray-100"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        {/* Modal Header */}
+                        <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-gray-100 bg-[#FAFAFA]">
+                            <h3 className="text-base sm:text-lg font-bold text-[#44475B] truncate pr-4">
+                                {activeCertificate.title}
+                            </h3>
+                            <div className="flex items-center gap-2">
+                                <a
+                                    href={activeCertificate.pdfUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="p-1.5 sm:p-2 text-gray-500 hover:text-[#024B39] hover:bg-gray-100 rounded-full transition-colors"
+                                    title="Open in new tab"
+                                    aria-label="Open certificate in new tab"
+                                >
+                                    <ExternalLink size={20} />
+                                </a>
+                                <button
+                                    type="button"
+                                    onClick={() => setActiveCertificate(null)}
+                                    className="p-1.5 sm:p-2 text-gray-500 hover:text-red-500 hover:bg-gray-100 rounded-full transition-colors cursor-pointer"
+                                    aria-label="Close certificate popup"
+                                >
+                                    <X size={22} />
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* PDF Viewer Frame */}
+                        <div className="flex-1 w-full bg-gray-100 relative">
+                            <iframe
+                                src={activeCertificate.pdfUrl}
+                                className="w-full h-full border-0"
+                                title={activeCertificate.title}
+                            />
+                        </div>
+                    </div>
+                </div>
+            )}
 
         </div>
     );

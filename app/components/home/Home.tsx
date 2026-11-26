@@ -5,11 +5,14 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ChevronDown,
+  ExternalLink,
+  X,
 } from "lucide-react";
 
 import Navbar from "../layout/Navbar";
 import Footer from "../layout/Footer";
 import VideoCarousel from "../common/VideoCarousel";
+import ComplianceAuditModal from "./ComplianceAuditModal";
 import { useSwipeable } from "react-swipeable";
 import axios from "axios";
 
@@ -48,7 +51,7 @@ const HeroSection = () => {
       type: "wealth",
       image: "/Home/BFC-YTThumbnail.webp",
       title: "Crafting Wealth, Curating Portfolios –",
-      highlight: "20+ Years of Excellence.",
+      highlight: "22+ Years of Excellence.",
     },
 
     {
@@ -132,9 +135,9 @@ const HeroSection = () => {
                   Assets Under <br /> Management
                 </p>
               </div>
-              <div className="flex  flex-col items-center justify-center w-25 h-25 md:w-40 md:h-40 rounded-full font-inter border-gradient-blue-green shadow-xl p-1" aria-label="Retail Client Base: 16000+">
+              <div className="flex  flex-col items-center justify-center w-25 h-25 md:w-40 md:h-40 rounded-full font-inter border-gradient-blue-green shadow-xl p-1" aria-label="Retail Client Base: 17000+">
                 <h2 className="text-[14px] md:text-2xl font-extrabold text-[#44475B] font-inter">
-                  16000+
+                  17000+
                 </h2>
                 <p className="text-[7px] md:text-[12px]  text-gray-600 font-semibold text-center font-inter mt-1 uppercase tracking-wide">
                   Retail Client <br /> Base
@@ -153,7 +156,7 @@ const HeroSection = () => {
                   22+
                 </h2>
                 <p className="text-[7px] md:text-[12px] md:text-xs text-gray-600  font-inter font-semibold text-center mt-1 uppercase tracking-wide">
-                  Managers
+                  Wealth Managers
                 </p>
               </div>
             </div>
@@ -208,7 +211,7 @@ const HeroSection = () => {
             <div className=" order-1 lg:order-2">
               <div className="w-full h-full transform hover:scale-105 transition-transform duration-500">
                 <Image
-                  src="/Home/iPhone16Pro.svg"
+                  src="/Home/iPhone16Pro.png"
                   alt="Prodigy Pro App displaying investment interface on iPhone"
                   width={220}
                   height={260}
@@ -983,6 +986,26 @@ const FAQSection = () => {
 
 const ComplaintsTable = () => {
   const [monthYear, setMonthYear] = useState("");
+  const [activeCertificate, setActiveCertificate] = useState<{
+    title: string;
+    pdfUrl: string;
+  } | null>(null);
+
+  useEffect(() => {
+    if (activeCertificate) {
+      document.body.style.overflow = "hidden";
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (e.key === "Escape") setActiveCertificate(null);
+      };
+      window.addEventListener("keydown", handleKeyDown);
+      return () => {
+        document.body.style.overflow = "unset";
+        window.removeEventListener("keydown", handleKeyDown);
+      };
+    } else {
+      document.body.style.overflow = "unset";
+    }
+  }, [activeCertificate]);
 
   useEffect(() => {
     const now = new Date();
@@ -1168,7 +1191,7 @@ const ComplaintsTable = () => {
             role="region"
             aria-label="Compliance audit status table container"
           >
-            <table className="w-full text-center border-collapse" aria-label="Compliance Audit Status details by Financial Year">
+            <table className="w-full min-w-[600px] text-center border-collapse table-fixed" aria-label="Compliance Audit Status details by Financial Year">
               <thead>
                 <tr
                   className="text-[#4D4D4D] border-b border-gray-100 bg-[#E6F0FA]"
@@ -1177,28 +1200,41 @@ const ComplaintsTable = () => {
                       "linear-gradient(270deg, #CFE4F3 0%, #FAFAFA 63.46%)",
                   }}
                 >
-                  <th className="py-[10px] px-[12px] text-[13px] font-extrabold tracking-tight text-left" aria-label="Serial Number">
+                  <th className="w-[12%] py-[10px] px-4 text-[13px] font-extrabold tracking-tight text-left" aria-label="Serial Number">
                     Sr.No.
                   </th>
-                  <th className="py-[10px] text-[13px] font-extrabold tracking-tight text-left">
+                  <th className="w-[26%] py-[10px] px-4 text-[13px] font-extrabold tracking-tight text-left">
                     Financial Year
                   </th>
-                  <th className="py-[10px] px-[15px] text-[13px] font-extrabold tracking-tight text-left">
+                  <th className="w-[38%] py-[10px] px-4 text-[13px] font-extrabold tracking-tight text-left">
                     Compliance Audit Status
                   </th>
-                  <th className="py-[10px] text-[13px] font-extrabold tracking-tight text-left">
+                  <th className="w-[24%] py-[10px] px-4 text-[13px] font-extrabold tracking-tight text-left">
                     Remarks, If any
                   </th>
                 </tr>
               </thead>
               <tbody className="text-[#212121] bg-[#FFFFFF]">
                 <tr className="">
-                  <td className="py-[12px] px-[12px] text-sm font-bold text-left">1</td>
-                  <td className="py-[12px] text-sm font-bold text-left">
-                    FY 2025-26
+                  <td className="py-[12px] px-4 text-sm font-bold text-left">1</td>
+                  <td className="py-[12px] px-4 text-sm font-bold text-left">FY 2025-26</td>
+                  <td className="py-[12px] px-4 text-sm font-bold text-left">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveCertificate({
+                          title: "Annual Audit Compliance Certificate (FY 2025-26)",
+                          pdfUrl: "/certificates/Annual audit compliance cert. scanned copy.pdf",
+                        })
+                      }
+                      className="inline-flex items-center gap-1.5 text-[#0056B3] hover:text-[#024B39] underline underline-offset-4 decoration-[#0056B3]/70 hover:decoration-[#024B39] cursor-pointer font-bold text-left transition-colors group"
+                      aria-label="Open FY 2025-26 Compliance Audit Certificate in popup"
+                    >
+                      <span>Completed</span>
+                      <ExternalLink size={14} className="shrink-0 transition-transform group-hover:scale-110" />
+                    </button>
                   </td>
-                  <td className="py-[12px] px-[15px] text-sm font-bold text-left">N/A</td>
-                  <td className="py-[12px] text-sm font-bold text-left">N/A</td>
+                  <td className="py-[12px] px-4 text-sm font-bold text-left">N/A</td>
                 </tr>
               </tbody>
             </table>
@@ -1230,7 +1266,7 @@ const ComplaintsTable = () => {
             role="region"
             aria-label="Client level segregation report table container"
           >
-            <table className="w-full text-center border-collapse" aria-label="Client Level Segregation Report details by Financial Year">
+            <table className="w-full min-w-[600px] text-center border-collapse table-fixed" aria-label="Client Level Segregation Report details by Financial Year">
               <thead>
                 <tr
                   className="text-[#4D4D4D] border-b border-gray-100 bg-[#E6F0FA]"
@@ -1239,28 +1275,41 @@ const ComplaintsTable = () => {
                       "linear-gradient(270deg, #CFE4F3 0%, #FAFAFA 63.46%)",
                   }}
                 >
-                  <th className="py-[10px] px-[12px] text-[13px] font-extrabold tracking-tight text-left" aria-label="Serial Number">
+                  <th className="w-[12%] py-[10px] px-4 text-[13px] font-extrabold tracking-tight text-left" aria-label="Serial Number">
                     Sr.No.
                   </th>
-                  <th className="py-[10px] text-[13px] font-extrabold tracking-tight text-left">
+                  <th className="w-[26%] py-[10px] px-4 text-[13px] font-extrabold tracking-tight text-left">
                     Financial Year
                   </th>
-                  <th className="py-[10px] px-[15px] text-[13px] font-extrabold tracking-tight text-left">
-                    Audit Report
+                  <th className="w-[38%] py-[10px] px-4 text-[13px] font-extrabold tracking-tight text-left">
+                    Report Status
                   </th>
-                  <th className="py-[10px] text-[13px] font-extrabold tracking-tight text-left">
-                    Client Level Segregation Report
+                  <th className="w-[24%] py-[10px] px-4 text-[13px] font-extrabold tracking-tight text-left">
+                    Remarks, If any
                   </th>
                 </tr>
               </thead>
               <tbody className="text-[#212121] bg-[#FFFFFF]">
                 <tr className="">
-                  <td className="py-[12px] px-[12px] text-sm font-bold text-left">1</td>
-                  <td className="py-[12px] text-sm font-bold text-left">
-                    FY 2025-26
+                  <td className="py-[12px] px-4 text-sm font-bold text-left">1</td>
+                  <td className="py-[12px] px-4 text-sm font-bold text-left">FY 2025-26</td>
+                  <td className="py-[12px] px-4 text-sm font-bold text-left">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveCertificate({
+                          title: "Client Level Segregation Certificate (FY 2025-26)",
+                          pdfUrl: "/certificates/SEGREGATION CERTIFICATE.pdf",
+                        })
+                      }
+                      className="inline-flex items-center gap-1.5 text-[#0056B3] hover:text-[#024B39] underline underline-offset-4 decoration-[#0056B3]/70 hover:decoration-[#024B39] cursor-pointer font-bold text-left transition-colors group"
+                      aria-label="Open FY 2025-26 Segregation Certificate in popup"
+                    >
+                      <span>Completed</span>
+                      <ExternalLink size={14} className="shrink-0 transition-transform group-hover:scale-110" />
+                    </button>
                   </td>
-                  <td className="py-[12px] px-[15px] text-sm font-bold text-left">Compliance Report</td>
-                  <td className="py-[12px] text-sm font-bold text-left">Client Level Segregation Report</td>
+                  <td className="py-[12px] px-4 text-sm font-bold text-left">N/A</td>
                 </tr>
               </tbody>
             </table>
@@ -1273,6 +1322,57 @@ const ComplaintsTable = () => {
           </div>
         </div>
 
+        {/* Certificate Modal Popup */}
+        {activeCertificate && (
+          <div
+            className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-4 md:p-6"
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeCertificate.title}
+            onClick={() => setActiveCertificate(null)}
+          >
+            <div
+              className="relative w-full max-w-5xl h-[88vh] bg-white rounded-2xl md:rounded-[24px] shadow-2xl flex flex-col overflow-hidden border border-gray-100"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Modal Header */}
+              <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-gray-100 bg-[#FAFAFA]">
+                <h3 className="text-base sm:text-lg font-bold text-[#44475B] truncate pr-4">
+                  {activeCertificate.title}
+                </h3>
+                <div className="flex items-center gap-2">
+                  <a
+                    href={activeCertificate.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-1.5 sm:p-2 text-gray-500 hover:text-[#024B39] hover:bg-gray-100 rounded-full transition-colors"
+                    title="Open in new tab"
+                    aria-label="Open certificate in new tab"
+                  >
+                    <ExternalLink size={20} />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setActiveCertificate(null)}
+                    className="p-1.5 sm:p-2 text-gray-500 hover:text-red-500 hover:bg-gray-100 rounded-full transition-colors cursor-pointer"
+                    aria-label="Close certificate popup"
+                  >
+                    <X size={22} />
+                  </button>
+                </div>
+              </div>
+
+              {/* PDF Viewer Frame */}
+              <div className="flex-1 w-full bg-gray-100 relative">
+                <iframe
+                  src={activeCertificate.pdfUrl}
+                  className="w-full h-full border-0"
+                  title={activeCertificate.title}
+                />
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
@@ -1381,6 +1481,9 @@ const Home = () => {
 
   return (
     <div className="flex flex-col min-h-screen">
+      {/* Landing Compliance Modal (Opens once per visit) */}
+      <ComplianceAuditModal delay={400} />
+
       <Navbar />
       <main id="main-content" className="flex-grow overflow-x-hidden">
         <HeroSection />
@@ -1484,10 +1587,12 @@ const Home = () => {
                         Website:
                       </span>{" "}
                       <a
-                        href="https://bfccapital.com/"
+                        href="https://bfccapital.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="hover:text-[#001EFE]"
                       >
-                        https://bfccapital.com/
+                        https://bfccapital.com
                       </a>
                     </p>
                     <p className="mb-0 break-words">
@@ -1495,10 +1600,12 @@ const Home = () => {
                         Facebook:
                       </span>{" "}
                       <a
-                        href="https://www.facebook.com/bfccapital/"
+                        href="https://www.facebook.com/bfccapitalindia"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="hover:text-[#001EFE]"
                       >
-                        https://www.facebook.com/bfccapital/
+                        https://www.facebook.com/bfccapitalindia
                       </a>
                     </p>
                     <p className="mb-0 break-words">
@@ -1506,10 +1613,12 @@ const Home = () => {
                         Instagram:
                       </span>{" "}
                       <a
-                        href="https://www.instagram.com/bfccapitalpvtltd/"
+                        href="https://www.instagram.com/bfccapitalindia"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="hover:text-[#001EFE]"
                       >
-                        https://www.instagram.com/bfccapitalpvtltd/
+                        https://www.instagram.com/bfccapitalindia
                       </a>
                     </p>
                     <p className="mb-0 break-words">
@@ -1517,10 +1626,12 @@ const Home = () => {
                         LinkedIn:
                       </span>{" "}
                       <a
-                        href="https://www.linkedin.com/company/bfccapitalpvtltd/"
+                        href="https://www.linkedin.com/company/bfccapital"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="hover:text-[#001EFE]"
                       >
-                        https://www.linkedin.com/company/bfccapitalpvtltd/
+                        https://www.linkedin.com/company/bfccapital
                       </a>
                     </p>
                     <p className="mb-0 break-words">
@@ -1528,10 +1639,12 @@ const Home = () => {
                         Twitter:
                       </span>{" "}
                       <a
-                        href="https://x.com/BFCCapital/"
+                        href="https://x.com/BFCCapital"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="hover:text-[#001EFE]"
                       >
-                        https://x.com/BFCCapital/
+                        https://x.com/BFCCapital
                       </a>
                     </p>
                     <p className="mb-0 break-words">
@@ -1539,10 +1652,12 @@ const Home = () => {
                         YouTube:
                       </span>{" "}
                       <a
-                        href="https://www.youtube.com/@bfccapitalpvtltd"
+                        href="https://www.youtube.com/@bfccapitalindia"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="hover:text-[#001EFE]"
                       >
-                        https://www.youtube.com/@bfccapitalpvtltd
+                        https://www.youtube.com/@bfccapitalindia
                       </a>
                     </p>
                   </div>
@@ -1553,10 +1668,12 @@ const Home = () => {
                         Website:
                       </span>{" "}
                       <a
-                        href="https://prodigypro.co.in/"
+                        href="https://prodigypro.co.in"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="hover:text-[#001EFE]"
                       >
-                        https://prodigypro.co.in/
+                        https://prodigypro.co.in
                       </a>
                     </p>
                     <p className="mb-0 break-words">
@@ -1564,10 +1681,12 @@ const Home = () => {
                         Facebook:
                       </span>{" "}
                       <a
-                        href="https://www.facebook.com/prodigyprobybfc"
+                        href="https://www.facebook.com/prodigyprobybfccapital"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="hover:text-[#001EFE]"
                       >
-                        https://www.facebook.com/prodigyprobybfc
+                        https://www.facebook.com/prodigyprobybfccapital
                       </a>
                     </p>
                     <p className="mb-0 break-words">
@@ -1575,10 +1694,12 @@ const Home = () => {
                         Instagram:
                       </span>{" "}
                       <a
-                        href="https://www.instagram.com/prodigyprobybfc/?hl=en"
+                        href="https://www.instagram.com/prodigyprobybfc"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="hover:text-[#001EFE]"
                       >
-                        https://www.instagram.com/prodigyprobybfc/?hl=en
+                        https://www.instagram.com/prodigyprobybfc
                       </a>
                     </p>
                     <p className="mb-0 break-words">
@@ -1587,6 +1708,8 @@ const Home = () => {
                       </span>{" "}
                       <a
                         href="https://x.com/prodigyprobybfc"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="hover:text-[#001EFE]"
                       >
                         https://x.com/prodigyprobybfc
@@ -1598,6 +1721,8 @@ const Home = () => {
                       </span>{" "}
                       <a
                         href="https://www.linkedin.com/company/prodigyprobybfc"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="hover:text-[#001EFE]"
                       >
                         https://www.linkedin.com/company/prodigyprobybfc
@@ -1608,12 +1733,12 @@ const Home = () => {
                         YouTube:
                       </span>{" "}
                       <a
-                        href=" https://www.youtube.com/@ProdigyProbyBFC
-"
+                        href="https://www.youtube.com/@ProdigyProbyBFC"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="hover:text-[#001EFE]"
                       >
                         https://www.youtube.com/@ProdigyProbyBFC
-
                       </a>
                     </p>
                   </div>
