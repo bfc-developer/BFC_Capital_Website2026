@@ -129,17 +129,17 @@ export default function AboutUs() {
         },
     ];
 
-    const digitalMarketingTeam: WealthManagementTeam[] = [
+    // const digitalMarketingTeam: WealthManagementTeam[] = [
 
-        {
-            name: "Kashifa Idreesi",
-            role: "Digital Marketing Executive",
-            image: "/AboutUs/DigitalMarketing/Kashifa.jpeg",
-            bio: "Kashifa Idreesi is a Digital Marketing Executive specializing in SEO, social media growth, and performance marketing. With 2+ years of experience, she helps brands grow through data-driven strategies, organic traffic growth, search optimisation, and scalable campaigns. Her expertise includes keyword research, content optimisation, social media management, and performance tracking to drive consistent digital success."
-        },
+    //     {
+    //         name: "Kashifa Idreesi",
+    //         role: "Digital Marketing Executive",
+    //         image: "/AboutUs/DigitalMarketing/Kashifa.jpeg",
+    //         bio: "Kashifa Idreesi is a Digital Marketing Executive specializing in SEO, social media growth, and performance marketing. With 2+ years of experience, she helps brands grow through data-driven strategies, organic traffic growth, search optimisation, and scalable campaigns. Her expertise includes keyword research, content optimisation, social media management, and performance tracking to drive consistent digital success."
+    //     },
 
 
-    ];
+    // ];
 
     const technicalSupportTeam: WealthManagementTeam[] = [
         {
@@ -404,7 +404,7 @@ export default function AboutUs() {
                 </div>
             </section>
 
-            <section className="py-5 md:py-15">
+            {/* <section className="py-5 md:py-15">
                 <div className="container m-auto px-5 md:px-10 lg:px-20">
                     <h2 className="text-[#44475B] text-center text-[25px] md:text-3xl lg:text-4xl font-bold mb-10">
                         Digital Marketing Team
@@ -434,7 +434,7 @@ export default function AboutUs() {
                         ))}
                     </div>
                 </div>
-            </section>
+            </section> */}
 
             <section className="py-5 md:py-15">
                 <div className="container m-auto px-5 md:px-10 lg:px-20">
