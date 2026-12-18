@@ -149,12 +149,6 @@ export default function AboutUs() {
             bio: "Despite his young age, Navneet is an asset for Team BFC. Why? Because he is a multi-tasker, who champions meeting deadlines. You name it: coding, troubleshooting or designing, the boy will deliver, no questions asked."
         },
         {
-            name: "Pallavi Singh",
-            role: "Sr. Web Developer",
-            image: "/AboutUs/TechnicalSupportTeam/Pallavi.svg",
-            bio: "The never-ending cues of coding that keep our app and website functioning are a language Pallavi understands. To us, however, they're no different than random graffiti. Yes, she's a lifesaver. God knows what we'd do without her."
-        },
-        {
             name: "Vivek Kumar",
             role: "Sr. Web Developer",
             image: "/AboutUs/TechnicalSupportTeam/Vivek.svg",
